@@ -1,6 +1,8 @@
 // Общий код для всех страниц. Подключается в HTML первым.
 
-const API_URL = "http://localhost:8080";
+// Пустая строка = «тот же адрес, с которого открыта страница».
+// Так сайт работает и на localhost:8080, и на любом домене после деплоя.
+const API_URL = "";
 const CURRENCY = "₽";
 const CART_KEY = "cart";
 const SESSION_KEY = "session";
