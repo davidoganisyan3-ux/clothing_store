@@ -40,6 +40,11 @@ function clearSession() {
   localStorage.removeItem(SESSION_KEY);
 }
 
+// Роль может прийти как "ADMIN" или как "ROLE_ADMIN", обрабатываем оба варианта
+function isAdmin(user) {
+  return typeof user.role === "string" && user.role.replace("ROLE_", "") === "ADMIN";
+}
+
 // --- Блок «Войти» / «Имя · Выйти» в шапке ---
 function renderAuthNav() {
   const box = document.getElementById("auth-nav");
@@ -55,6 +60,24 @@ function renderAuthNav() {
     return;
   }
 
+  const links = [];
+  if (isAdmin(session.user)) {
+    const admin = document.createElement("a");
+    admin.href = "/admin.html";
+    admin.textContent = "Админка";
+    if (location.pathname === "/admin.html") {
+      admin.setAttribute("aria-current", "page");
+    }
+    links.push(admin);
+  }
+
+  const orders = document.createElement("a");
+  orders.href = "/orders.html";
+  orders.textContent = "Мои заказы";
+  if (location.pathname === "/orders.html") {
+    orders.setAttribute("aria-current", "page");
+  }
+
   const hello = document.createElement("span");
   hello.className = "hello";
   hello.textContent = session.user.name;
@@ -68,7 +91,7 @@ function renderAuthNav() {
     renderAuthNav();
   });
 
-  box.append(hello, logout);
+  box.append(...links, orders, hello, logout);
 }
 
 renderAuthNav();

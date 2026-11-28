@@ -1,7 +1,7 @@
 package com.shop.clothingstore.requestModel;
 
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 
 public record QuantityRequest(
-        @Positive int quantity) {
+        @PositiveOrZero int quantity) {
 }

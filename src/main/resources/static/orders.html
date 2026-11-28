@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мои заказы — Магазин одежды</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1 class="logo">Магазин одежды</h1>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="/index.html">Каталог</a>
+      <a href="/cart.html">Корзина</a>
+      <span id="auth-nav" class="auth-nav"></span>
+    </nav>
+  </header>
+
+  <main class="orders-page">
+    <h2 class="page-title">Мои заказы</h2>
+
+    <div id="orders-empty" class="status" hidden>
+      У тебя пока нет заказов. <a href="/index.html">Перейти в каталог</a>
+    </div>
+    <p id="orders-error" class="form-error" role="alert" hidden></p>
+
+    <ul id="orders-list" class="orders-list"></ul>
+  </main>
+
+  <script src="/common.js"></script>
+  <script src="/orders.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админка — Магазин одежды</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1 class="logo">Магазин одежды</h1>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="/index.html">Каталог</a>
+      <a href="/cart.html">Корзина</a>
+      <span id="auth-nav" class="auth-nav"></span>
+    </nav>
+  </header>
+
+  <main class="admin-page">
+    <h2 class="page-title">Админка</h2>
+
+    <div id="admin-gate" class="status" hidden>
+      Эта страница только для администратора.
+      <a href="/login.html?next=/admin.html">Войти</a>
+    </div>
+
+    <div id="admin-panel" class="admin-grid" hidden>
+
+      <form id="category-form" class="auth-form">
+        <h3 class="admin-title">Новая категория</h3>
+        <label>Название
+          <input type="text" name="name" placeholder="Например, Куртки" required>
+        </label>
+        <button class="buy" type="submit">Создать категорию</button>
+        <p class="form-msg" role="status" hidden></p>
+      </form>
+
+      <form id="product-form" class="auth-form">
+        <h3 class="admin-title">Новый товар</h3>
+        <label>Название
+          <input type="text" name="name" required>
+        </label>
+        <label>Описание
+          <textarea name="description" rows="2"></textarea>
+        </label>
+        <label>Цена
+          <input type="number" name="price" min="0.01" max="99999999.99" step="0.01" required>
+        </label>
+        <label>Категория
+          <select name="categoryId" required></select>
+        </label>
+        <button class="buy" type="submit">Создать товар</button>
+        <p class="form-msg" role="status" hidden></p>
+      </form>
+
+      <form id="size-form" class="auth-form">
+        <h3 class="admin-title">Новый размер</h3>
+        <label>Товар
+          <select name="productId" required></select>
+        </label>
+        <label>Размер
+          <input type="text" name="size" list="size-suggestions" placeholder="Например, M" required>
+          <datalist id="size-suggestions">
+            <option value="XS"><option value="S"><option value="M">
+            <option value="L"><option value="XL"><option value="XXL">
+          </datalist>
+        </label>
+        <label>Количество на складе
+          <input type="number" name="quantity" min="1" step="1" required>
+        </label>
+        <button class="buy" type="submit">Добавить размер</button>
+        <p class="form-msg" role="status" hidden></p>
+      </form>
+
+      <form id="stock-form" class="auth-form">
+        <h3 class="admin-title">Остатки на складе</h3>
+        <label>Товар
+          <select name="productId" required></select>
+        </label>
+        <label>Размер
+          <select name="sizeId" required></select>
+        </label>
+        <label>Новое количество
+          <input type="number" name="quantity" min="0" step="1" required>
+        </label>
+        <button class="buy" type="submit">Обновить количество</button>
+        <p class="form-msg" role="status" hidden></p>
+      </form>
+
+    </div>
+  </main>
+
+  <script src="/common.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

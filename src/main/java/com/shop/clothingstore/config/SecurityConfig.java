@@ -42,6 +42,7 @@ public class SecurityConfig {
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/user/*/orders").authenticated()
+                        .requestMatchers(HttpMethod.PATCH, "/product_sizes/*").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/orders").authenticated()
                         .requestMatchers(HttpMethod.POST,"/categories/create").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST,"/products").hasRole("ADMIN")
